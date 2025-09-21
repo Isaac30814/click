@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tulipanes Amarillos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .carta {
+            background: linear-gradient(145deg, #f8f8f8, #ffffff);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 
+                0 15px 30px rgba(255, 215, 0, 0.3),
+                0 8px 16px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            max-width: 350px;
+            width: 100%;
+            transform: perspective(1000px) rotateX(5deg);
+            animation: flotar 3s ease-in-out infinite;
+            position: relative;
+            border: 2px solid #ffd700;
+        }
+
+        .carta::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            border-radius: 18px;
+            z-index: -1;
+            animation: brillar 2s ease-in-out infinite alternate;
+        }
+
+        .titulo {
+            color: #333;
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 22px;
+            text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+            font-weight: bold;
+        }
+
+        .mensaje {
+            color: #555;
+            line-height: 1.6;
+            font-size: 14px;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .firma {
+            text-align: right;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .tulipan {
+            position: absolute;
+            animation: balanceo 4s ease-in-out infinite;
+        }
+
+        .tulipan svg {
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        .tulipan:nth-child(1) { top: 5%; left: 5%; animation-delay: 0s; }
+        .tulipan:nth-child(2) { top: 15%; right: 8%; animation-delay: 1s; }
+        .tulipan:nth-child(3) { bottom: 10%; left: 8%; animation-delay: 2s; }
+        .tulipan:nth-child(4) { bottom: 20%; right: 5%; animation-delay: 3s; }
+        .tulipan:nth-child(5) { top: 45%; left: 2%; animation-delay: 1.5s; }
+        .tulipan:nth-child(6) { top: 35%; right: 3%; animation-delay: 2.5s; }
+        .tulipan:nth-child(7) { top: 8%; left: 15%; animation-delay: 0.5s; }
+        .tulipan:nth-child(8) { top: 25%; right: 18%; animation-delay: 1.8s; }
+        .tulipan:nth-child(9) { bottom: 5%; left: 18%; animation-delay: 2.3s; }
+        .tulipan:nth-child(10) { bottom: 35%; right: 15%; animation-delay: 3.2s; }
+        .tulipan:nth-child(11) { top: 55%; left: 12%; animation-delay: 1.2s; }
+        .tulipan:nth-child(12) { top: 65%; right: 12%; animation-delay: 2.8s; }
+        .tulipan:nth-child(13) { top: 2%; left: 25%; animation-delay: 0.8s; }
+        .tulipan:nth-child(14) { top: 30%; right: 25%; animation-delay: 2.1s; }
+        .tulipan:nth-child(15) { bottom: 2%; left: 25%; animation-delay: 2.7s; }
+        .tulipan:nth-child(16) { bottom: 40%; right: 25%; animation-delay: 3.5s; }
+
+        .ramo-centro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            animation: ramo-flotante 6s ease-in-out infinite;
+            filter: drop-shadow(0 15px 30px rgba(255, 215, 0, 0.6)) drop-shadow(0 5px 15px rgba(255, 105, 180, 0.3));
+        }
+
+        @keyframes ramo-flotante {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+            20% { transform: translate(-50%, -52%) rotate(2deg) scale(1.08); }
+            40% { transform: translate(-50%, -48%) rotate(-1deg) scale(1.05); }
+            60% { transform: translate(-50%, -51%) rotate(1deg) scale(1.06); }
+            80% { transform: translate(-50%, -49%) rotate(0deg) scale(1.04); }
+        }
+
+        .particulas {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: particula 6s ease-in-out infinite;
+        }
+
+        .particulas:nth-child(odd) { animation-delay: 0s; }
+        .particulas:nth-child(even) { animation-delay: 3s; }
+
+        @keyframes flotar {
+            0%, 100% { transform: perspective(1000px) rotateX(5deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateX(5deg) translateY(-10px); }
+        }
+
+        @keyframes brillar {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        @keyframes balanceo {
+            0%, 100% { transform: rotate(-5deg) translateY(0px); }
+            25% { transform: rotate(5deg) translateY(-5px); }
+            50% { transform: rotate(-3deg) translateY(-8px); }
+            75% { transform: rotate(3deg) translateY(-3px); }
+        }
+
+        @keyframes particula {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .carta {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .titulo {
+                font-size: 20px;
+            }
+            
+            .mensaje {
+                font-size: 13px;
+            }
+            
+            .tulipan {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tulipanes decorativos -->
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <!-- Tallo -->
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <!-- Hoja -->
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <!-- Flor -->
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow1)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow1)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow1)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow2)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow2)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow2)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow3)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow3)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow3)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow4" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow4)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow4)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow4)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow5" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow5)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow5)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow5)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow7" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow7)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow7)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow7)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow8" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow8)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow8)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow8)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow9" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow9)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow9)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow9)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow10" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow10)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow10)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow10)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow11" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow11)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow11)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow11)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow12" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow12)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow12)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow12)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow13" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow13)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow13)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow13)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow14" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow14)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow14)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow14)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow15" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="25" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(-30 25 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow15)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow15)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow15)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <div class="tulipan">
+        <svg width="80" height="120" viewBox="0 0 80 120">
+            <defs>
+                <linearGradient id="yellow16" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffed4e"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ffb347"/>
+                </linearGradient>
+            </defs>
+            <rect x="37" y="50" width="6" height="70" fill="#228B22"/>
+            <ellipse cx="55" cy="85" rx="12" ry="25" fill="#32CD32" transform="rotate(30 55 85)"/>
+            <ellipse cx="35" cy="30" rx="8" ry="20" fill="url(#yellow16)" transform="rotate(-20 35 30)"/>
+            <ellipse cx="40" cy="25" rx="8" ry="20" fill="url(#yellow16)"/>
+            <ellipse cx="45" cy="30" rx="8" ry="20" fill="url(#yellow16)" transform="rotate(20 45 30)"/>
+        </svg>
+    </div>
+
+    <!-- Ramo central -->
+    <div class="ramo-centro">
+        <svg width="250" height="350" viewBox="0 0 250 350">
+            <defs>
+                <linearGradient id="yellowRamo1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#fff44f"/>
+                    <stop offset="40%" style="stop-color:#ffd700"/>
+                    <stop offset="80%" style="stop-color:#ffb347"/>
+                    <stop offset="100%" style="stop-color:#ff8c00"/>
+                </linearGradient>
+                <linearGradient id="yellowRamo2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffeb3b"/>
+                    <stop offset="40%" style="stop-color:#ffc107"/>
+                    <stop offset="80%" style="stop-color:#ff9800"/>
+                    <stop offset="100%" style="stop-color:#f57c00"/>
+                </linearGradient>
+                <linearGradient id="yellowRamo3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ffff8d"/>
+                    <stop offset="40%" style="stop-color:#ffd54f"/>
+                    <stop offset="80%" style="stop-color:#ffb74d"/>
+                    <stop offset="100%" style="stop-color:#ff8a65"/>
+                </linearGradient>
+                <linearGradient id="lazo" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#ff69b4"/>
+                    <stop offset="50%" style="stop-color:#ff1493"/>
+                    <stop offset="100%" style="stop-color:#dc143c"/>
+                </linearGradient>
+                <radialGradient id="centro" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#fff"/>
+                    <stop offset="50%" style="stop-color:#ffd700"/>
+                    <stop offset="100%" style="stop-color:#ff8c00"/>
+                </radialGradient>
+            </defs>
+            
+            <!-- Sombra del ramo -->
+            <ellipse cx="125" cy="320" rx="40" ry="8" fill="#000" opacity="0.2"/>
+            
+            <!-- Papel envolvente -->
+            <path d="M 60 280 Q 125 260 190 280 L 180 320 Q 125 300 70 320 Z" fill="#f8f8f8" opacity="0.8" stroke="#ddd" stroke-width="2"/>
+            
+            <!-- Tallos del ramo más detallados -->
+            <rect x="120" y="140" width="10" height="200" fill="#2d5a2d" rx="5"/>
+            <rect x="108" y="145" width="9" height="195" fill="#228B22" rx="4" transform="rotate(-8 112.5 242.5)"/>
+            <rect x="133" y="145" width="9" height="195" fill="#228B22" rx="4" transform="rotate(8 137.5 242.5)"/>
+            <rect x="95" y="150" width="8" height="190" fill="#2d5a2d" rx="4" transform="rotate(-15 99 245)"/>
+            <rect x="147" y="150" width="8" height="190" fill="#2d5a2d" rx="4" transform="rotate(15 151 245)"/>
+            <rect x="82" y="155" width="8" height="185" fill="#228B22" rx="4" transform="rotate(-22 86 247.5)"/>
+            <rect x="160" y="155" width="8" height="185" fill="#228B22" rx="4" transform="rotate(22 164 247.5)"/>
+            <rect x="70" y="160" width="7" height="180" fill="#2d5a2d" rx="3" transform="rotate(-28 73.5 250)"/>
+            <rect x="173" y="160" width="7" height="180" fill="#2d5a2d" rx="3" transform="rotate(28 176.5 250)"/>
+            
+            <!-- Hojas más realistas -->
+            <ellipse cx="85" cy="200" rx="18" ry="35" fill="#32CD32" transform="rotate(-45 85 200)" opacity="0.9"/>
+            <ellipse cx="165" cy="200" rx="18" ry="35" fill="#228B22" transform="rotate(45 165 200)" opacity="0.9"/>
+            <ellipse cx="70" cy="220" rx="15" ry="30" fill="#32CD32" transform="rotate(-55 70 220)" opacity="0.8"/>
+            <ellipse cx="180" cy="220" rx="15" ry="30" fill="#228B22" transform="rotate(55 180 220)" opacity="0.8"/>
+            <ellipse cx="95" cy="240" rx="12" ry="25" fill="#32CD32" transform="rotate(-35 95 240)" opacity="0.7"/>
+            <ellipse cx="155" cy="240" rx="12" ry="25" fill="#228B22" transform="rotate(35 155 240)" opacity="0.7"/>
+            
+            <!-- Flores del ramo mejoradas -->
+            <!-- Flor central principal -->
+            <circle cx="125" cy="45" r="5" fill="url(#centro)"/>
+            <ellipse cx="112" cy="55" rx="14" ry="28" fill="url(#yellowRamo1)" transform="rotate(-18 112 55)"/>
+            <ellipse cx="125" cy="50" rx="15" ry="30" fill="url(#yellowRamo1)"/>
+            <ellipse cx="138" cy="55" rx="14" ry="28" fill="url(#yellowRamo1)" transform="rotate(18 138 55)"/>
+            <ellipse cx="120" cy="62" rx="12" ry="24" fill="url(#yellowRamo1)" transform="rotate(-8 120 62)"/>
+            <ellipse cx="130" cy="62" rx="12" ry="24" fill="url(#yellowRamo1)" transform="rotate(8 130 62)"/>
+            
+            <!-- Flor izquierda superior -->
+            <circle cx="95" cy="65" r="4" fill="url(#centro)"/>
+            <ellipse cx="85" cy="75" rx="13" ry="26" fill="url(#yellowRamo2)" transform="rotate(-25 85 75)"/>
+            <ellipse cx="95" cy="70" rx="13" ry="26" fill="url(#yellowRamo2)" transform="rotate(-8 95 70)"/>
+            <ellipse cx="105" cy="75" rx="12" ry="24" fill="url(#yellowRamo2)" transform="rotate(12 105 75)"/>
+            
+            <!-- Flor derecha superior -->
+            <circle cx="155" cy="65" r="4" fill="url(#centro)"/>
+            <ellipse cx="145" cy="75" rx="12" ry="24" fill="url(#yellowRamo2)" transform="rotate(-12 145 75)"/>
+            <ellipse cx="155" cy="70" rx="13" ry="26" fill="url(#yellowRamo2)" transform="rotate(8 155 70)"/>
+            <ellipse cx="165" cy="75" rx="13" ry="26" fill="url(#yellowRamo2)" transform="rotate(25 165 75)"/>
+            
+            <!-- Flores laterales izquierda -->
+            <circle cx="75" cy="90" r="3" fill="url(#centro)"/>
+            <ellipse cx="68" cy="95" rx="11" ry="22" fill="url(#yellowRamo3)" transform="rotate(-30 68 95)"/>
+            <ellipse cx="75" cy="92" rx="11" ry="22" fill="url(#yellowRamo3)" transform="rotate(-12 75 92)"/>
+            <ellipse cx="82" cy="98" rx="10" ry="20" fill="url(#yellowRamo3)" transform="rotate(8 82 98)"/>
+            
+            <!-- Flores laterales derecha -->
+            <circle cx="175" cy="90" r="3" fill="url(#centro)"/>
+            <ellipse cx="168" cy="98" rx="10" ry="20" fill="url(#yellowRamo3)" transform="rotate(-8 168 98)"/>
+            <ellipse cx="175" cy="92" rx="11" ry="22" fill="url(#yellowRamo3)" transform="rotate(12 175 92)"/>
+            <ellipse cx="182" cy="95" rx="11" ry="22" fill="url(#yellowRamo3)" transform="rotate(30 182 95)"/>
+            
+            <!-- Flores inferiores izquierda -->
+            <circle cx="60" cy="115" r="3" fill="url(#centro)"/>
+            <ellipse cx="55" cy="120" rx="10" ry="20" fill="url(#yellowRamo1)" transform="rotate(-35 55 120)"/>
+            <ellipse cx="62" cy="117" rx="10" ry="20" fill="url(#yellowRamo1)" transform="rotate(-18 62 117)"/>
+            <ellipse cx="67" cy="123" rx="9" ry="18" fill="url(#yellowRamo1)"/>
+            
+            <!-- Flores inferiores derecha -->
+            <circle cx="190" cy="115" r="3" fill="url(#centro)"/>
+            <ellipse cx="183" cy="123" rx="9" ry="18" fill="url(#yellowRamo1)"/>
+            <ellipse cx="188" cy="117" rx="10" ry="20" fill="url(#yellowRamo1)" transform="rotate(18 188 117)"/>
+            <ellipse cx="195" cy="120" rx="10" ry="20" fill="url(#yellowRamo1)" transform="rotate(35 195 120)"/>
+            
+            <!-- Flores de relleno -->
+            <circle cx="110" cy="85" r="2" fill="url(#centro)"/>
+            <ellipse cx="108" cy="88" rx="8" ry="16" fill="url(#yellowRamo2)" transform="rotate(-15 108 88)"/>
+            <ellipse cx="112" cy="88" rx="8" ry="16" fill="url(#yellowRamo2)" transform="rotate(15 112 88)"/>
+            
+            <circle cx="140" cy="85" r="2" fill="url(#centro)"/>
+            <ellipse cx="138" cy="88" rx="8" ry="16" fill="url(#yellowRamo2)" transform="rotate(-15 138 88)"/>
+            <ellipse cx="142" cy="88" rx="8" ry="16" fill="url(#yellowRamo2)" transform="rotate(15 142 88)"/>
+            
+            <!-- Lazo mejorado -->
+            <ellipse cx="125" cy="290" rx="35" ry="20" fill="url(#lazo)" opacity="0.9"/>
+            <ellipse cx="100" cy="285" rx="20" ry="15" fill="url(#lazo)" opacity="0.8"/>
+            <ellipse cx="150" cy="285" rx="20" ry="15" fill="url(#lazo)" opacity="0.8"/>
+            <rect x="120" y="285" width="10" height="12" fill="#8b0000" rx="2"/>
+            
+            <!-- Detalles del lazo -->
+            <path d="M 100 285 Q 125 275 150 285 Q 125 295 100 285" fill="#ff69b4" opacity="0.6"/>
+            <circle cx="125" cy="290" r="3" fill="#8b0000"/>
+            
+            <!-- Brillos en las flores -->
+            <ellipse cx="122" cy="48" rx="3" ry="6" fill="#fff" opacity="0.7" transform="rotate(-10 122 48)"/>
+            <ellipse cx="92" cy="68" rx="2" ry="5" fill="#fff" opacity="0.6" transform="rotate(-15 92 68)"/>
+            <ellipse cx="158" cy="68" rx="2" ry="5" fill="#fff" opacity="0.6" transform="rotate(15 158 68)"/>
+        </svg>
+    </div>
+
+    <!-- Carta principal -->
+    <div class="container">
+        <div class="carta">
+            <h1 class="titulo">Para Ti Bonita💕</h1>
+            <div class="mensaje">
+                Para Ti Monica  💗<br><br>
+                
+        "Como esto tulipanes amarillos que hoy te entrego, mi cariño florece cada dia, y que su belleza te recuerde cuanto ilimunas mi dia todos los dias"<br><br>
+                
+                Espero te guste primera vez que intento esto a ver que tal queda recuerda que eres una persona especial para mi y espero logres todo lo que te propongas a pesar que tan dificil se pongan las cosas. 💞
+            </div>
+            <div class="firma">
+                De, <br>
+                Isaac
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas flotantes
+        function crearParticulas() {
+            const numParticulas = 15;
+            
+            for (let i = 0; i < numParticulas; i++) {
+                const particula = document.createElement('div');
+                particula.className = 'particulas';
+                particula.style.left = Math.random() * 100 + '%';
+                particula.style.animationDelay = Math.random() * 6 + 's';
+                particula.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                document.body.appendChild(particula);
+            }
+        }
+
+        // Efecto de hover en la carta
+        document.querySelector('.carta').addEventListener('mouseenter', function() {
+            this.style.transform = 'perspective(1000px) rotateX(5deg) translateY(-15px) scale(1.02)';
+            this.style.boxShadow = '0 30px 60px rgba(255, 215, 0, 0.4), 0 15px 30px rgba(0, 0, 0, 0.6)';
+        });
+
+        document.querySelector('.carta').addEventListener('mouseleave', function() {
+            this.style.transform = 'perspective(1000px) rotateX(5deg) translateY(0px) scale(1)';
+            this.style.boxShadow = '0 20px 40px rgba(255, 215, 0, 0.3), 0 10px 20px rgba(0, 0, 0, 0.5)';
+        });
+
+        // Inicializar efectos
+        window.addEventListener('load', () => {
+            crearParticulas();
+            
+            // Animación de entrada para los tulipanes
+            document.querySelectorAll('.tulipan').forEach((tulipan, index) => {
+                tulipan.style.opacity = '0';
+                tulipan.style.transform = 'scale(0) rotate(-90deg)';
+                
+                setTimeout(() => {
+                    tulipan.style.transition = 'all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                    tulipan.style.opacity = '1';
+                    tulipan.style.transform = 'scale(1) rotate(0deg)';
+                }, index * 200);
+            });
+
+            // Animación de entrada para la carta
+            const carta = document.querySelector('.carta');
+            carta.style.opacity = '0';
+            carta.style.transform = 'perspective(1000px) rotateX(90deg) translateY(100px)';
+            
+            setTimeout(() => {
+                carta.style.transition = 'all 2s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                carta.style.opacity = '1';
+                carta.style.transform = 'perspective(1000px) rotateX(5deg) translateY(0px)';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
